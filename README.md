@@ -27,46 +27,61 @@
   ```
 - **Flutter SDK** to build and run the mobile client: [official installation guide](https://docs.flutter.dev/install)
 
-## Flashing
+## Hardware & Pinout
 
-### Supported Hardware
+### Supported Chips
 
 > [!TIP]
-> I recommend using Seeed Studio XIAO boards (for example, the ESP32-C3) — 
-> they are compact, feature a port for an external antenna (which improves 
-> Wi-Fi range and connection stability), are well-designed, and do not require 
-> limiting the Wi-Fi module's power (unlike the `supermini` variant).
+> **Recommended Hardware:** **Seeed Studio XIAO** boards (e.g., XIAO ESP32-C3) are strongly recommended. 
+> They are ultra-compact, include an external U.FL antenna connector (dramatically improving Wi-Fi range 
+> and packet stability), and do not suffer from RF power brownouts common on generic `SuperMini` clones.
 
 | Chip | Cargo Feature | Target Triple | Toolchain |
 | :--- | :--- | :--- | :--- |
-| ESP32 | `esp32` | `xtensa-esp32-none-elf` | `+esp` |
-| ESP32-C2 | `esp32c2` | `riscv32imc-unknown-none-elf` | `stable` |
-| ESP32-C3 | `esp32c3` | `riscv32imc-unknown-none-elf` | `stable` |
-| ESP32-C6 | `esp32c6` | `riscv32imac-unknown-none-elf` | `stable` |
-| ESP32-S2 | `esp32s2` | `xtensa-esp32s2-none-elf` | `+esp` |
-| ESP32-S3 | `esp32s3` | `xtensa-esp32s3-none-elf` | `+esp` |
+| **ESP32** | `esp32` | `xtensa-esp32-none-elf` | `+esp` |
+| **ESP32-C2** | `esp32c2` | `riscv32imc-unknown-none-elf` | `stable` |
+| **ESP32-C3** *(Default)* | `esp32c3` | `riscv32imc-unknown-none-elf` | `stable` |
+| **ESP32-C6** | `esp32c6` | `riscv32imac-unknown-none-elf` | `stable` |
+| **ESP32-S2** | `esp32s2` | `xtensa-esp32s2-none-elf` | `+esp` |
+| **ESP32-S3** | `esp32s3` | `xtensa-esp32s3-none-elf` | `+esp` |
 
 > [!WARNING]
-> ESP32-C5, C61, S31, H2, and P4 are unsupported due to missing LEDC drivers or Wi-Fi radio.
+> `ESP32-C5`, `C61`, `S31`, `H2`, and `P4` are currently **unsupported** due to missing LEDC PWM drivers or lack of Wi-Fi hardware.
+
+### Default Pinout
+
+| Function | `ESP32-C2 / C3 / C6 / S2 / S3` | Classic `ESP32` (DevKit V1) | Description |
+| :--- | :--- | :--- | :--- |
+| **Servo** | `GPIO4` | `GPIO13` | Steering servo PWM signal |
+| **Motor IN1** | `GPIO5` | `GPIO14` | H-Bridge motor driver input 1 |
+| **Motor IN2** | `GPIO6` | `GPIO27` | H-Bridge motor driver input 2 |
+
+> [!NOTE]
+> - **Modern chips (`C2/C3/C6/S2/S3`)**: `GPIO4`, `GPIO5`, and `GPIO6` are physically 
+  adjacent on most DevKits and SuperMini boards, and they avoid boot-strapping side effects.
+> - **Classic `ESP32`**: `GPIO13`, `GPIO14`, and `GPIO27` sit side-by-side on 
+  standard headers while safely avoiding `GPIO12` (flash voltage strapping pin).
+
+## Flashing
 
 All firmware commands below are run from the `rrc-firmware/` directory.
 
-> [!WARNING]
-> Since the default board is the ESP32-C3, use `--no-default-features` if you wish to 
-> build the firmware for a different board; otherwise, the build will fail because two 
-> boards — the ESP32-C3 and the one you selected — would be enabled simultaneously.
 
-ESP32-C3 (default):
+> [!IMPORTANT]
+> Because `esp32c3` is enabled by default, you **must** pass `--no-default-features` 
+> when compiling for any other chip. Otherwise, compilation will fail due to conflicting chip features.
+
+- ESP32-C3 (default):
 ```sh
 cargo run
 ```
 
-ESP32-C6:
+- ESP32-C6:
 ```sh
 cargo run --no-default-features --features esp32c6 --target riscv32imac-unknown-none-elf
 ```
 
-ESP32-S3:
+- ESP32-S3:
 ```sh
 cargo +esp run --no-default-features --features esp32s3 --target xtensa-esp32s3-none-elf
 ```
@@ -74,26 +89,12 @@ cargo +esp run --no-default-features --features esp32s3 --target xtensa-esp32s3-
 > [!NOTE]
 > For compact SuperMini boards, enable the `supermini` feature to cap Wi-Fi TX power.
 
-ESP32-C3 SuperMini:
+- ESP32-C3 SuperMini:
 ```sh
 cargo run --no-default-features --features esp32c3,supermini --target riscv32imc-unknown-none-elf
 ```
 
-> See [Supported Hardware](#supported-hardware) for other boards.
-
-## Pinout
-
-| Function | ESP32-C2 / C3 / C6 / S2 / S3 | Classic ESP32 (WROOM / DevKit V1) | Notes |
-| :--- | :--- | :--- | :--- |
-| **Servo** | `GPIO4` | `GPIO13` | Servo PWM signal |
-| **Motor IN1** | `GPIO5` | `GPIO14` | Motor driver input 1 |
-| **Motor IN2** | `GPIO6` | `GPIO27` | Motor driver input 2 |
-
-> [!NOTE]
-> * **Modern chips (`C2/C3/C6/S2/S3`):** `GPIO4`, `GPIO5`, and `GPIO6` are adjacent on 
->   most DevKits and SuperMini boards and have no boot-time strapping side effects.
-> * **Classic `ESP32`:** `GPIO13`, `GPIO14`, and `GPIO27` sit next to each other on the 
->   board header while safely bypassing `GPIO12` (flash voltage strapping pin).
+*Refer to the [Supported Chips](#supported-chips) table for target triples and features of other boards.*
 
 ## Mobile App
 
