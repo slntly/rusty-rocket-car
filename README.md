@@ -27,7 +27,7 @@ The project consists of two parts:
 - **Xtensa targets (ESP32, S2, S3):** Requires the `esp` toolchain and Xtensa GCC (`espup install`, then source `export-esp.sh`)
 - **Flutter SDK** (to build and run the mobile client)
 
-## Firmware
+## Flashing
 
 ### Supported Hardware
 
@@ -42,8 +42,6 @@ The project consists of two parts:
 
 > [!WARNING]
 > ESP32-C5, C61, S31, H2, and P4 are unsupported due to missing LEDC drivers or Wi-Fi radios in the underlying HAL.
-
-### Flashing
 
 All firmware commands below are run from the `rrc-firmware/` directory.
 
@@ -77,7 +75,7 @@ cargo run --no-default-features --features esp32c3,supermini --target riscv32imc
 
 > See [Supported Hardware](#supported-hardware) for other boards.
 
-### Pinout
+## Pinout
 
 | Function | ESP32-C2 / C3 / C6 / S2 / S3 | Classic ESP32 (WROOM / DevKit V1) | Notes |
 | :--- | :--- | :--- | :--- |
@@ -93,6 +91,8 @@ cargo run --no-default-features --features esp32c3,supermini --target riscv32imc
 
 
 ## Mobile App
+
+<img src="assets/images/app-showcase.png" alt="Rusty Rocket Car app"/>
 
 All app commands below are run from the `rrc-app/` directory.
 
