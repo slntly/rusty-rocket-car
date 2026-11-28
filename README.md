@@ -77,6 +77,21 @@ cargo run --no-default-features --features esp32c3,supermini --target riscv32imc
 
 > See [Supported Hardware](#supported-hardware) for other boards.
 
+### Pinout
+
+| Function | ESP32-C2 / C3 / C6 / S2 / S3 | Classic ESP32 (WROOM / DevKit V1) | Notes |
+| :--- | :--- | :--- | :--- |
+| **Servo** | `GPIO4` | `GPIO13` | Servo PWM signal |
+| **Motor IN1** | `GPIO5` | `GPIO14` | Motor driver input 1 |
+| **Motor IN2** | `GPIO6` | `GPIO27` | Motor driver input 2 |
+
+> [!NOTE]
+> * **Modern chips (`C2/C3/C6/S2/S3`):** `GPIO4`, `GPIO5`, and `GPIO6` are adjacent on 
+>   most DevKits and SuperMini boards and have no boot-time strapping side effects.
+> * **Classic `ESP32`:** `GPIO13`, `GPIO14`, and `GPIO27` sit next to each other on the 
+>   board header while safely bypassing `GPIO12` (flash voltage strapping pin).
+
+
 ## Mobile App
 
 All app commands below are run from the `rrc-app/` directory.
