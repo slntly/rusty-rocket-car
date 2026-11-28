@@ -13,6 +13,8 @@
 - **Hardware Failsafe**: An independent background task monitors connection health and immediately forces actuators to neutral/safe positions if packets drop or the client disconnects.
 - **Broad ESP32 Support**: Compatible with classic Xtensa (`ESP32`, `S2`, `S3`) and modern RISC-V (`C2`, `C3`, `C6`) chips.
 
+---
+
 ## Prerequisites
 
 - **Rust 1.95+** with the `rust-src` component installed
@@ -27,12 +29,14 @@
   ```
 - **Flutter SDK** to build and run the mobile client: [official installation guide](https://docs.flutter.dev/install)
 
+---
+
 ## Hardware & Pinout
 
 ### Supported Chips
 
 > [!TIP]
-> **Recommended Hardware:** **Seeed Studio XIAO** boards (e.g., XIAO ESP32-C3) are strongly recommended. 
+> **Seeed Studio XIAO** boards (e.g., XIAO ESP32-C3) are strongly recommended. 
 > They are ultra-compact, include an external U.FL antenna connector (dramatically improving Wi-Fi range 
 > and packet stability), and do not suffer from RF power brownouts common on generic `SuperMini` clones.
 
@@ -61,6 +65,8 @@
   adjacent on most DevKits and SuperMini boards, and they avoid boot-strapping side effects.
 > - **Classic `ESP32`**: `GPIO13`, `GPIO14`, and `GPIO27` sit side-by-side on 
   standard headers while safely avoiding `GPIO12` (flash voltage strapping pin).
+
+---
 
 ## Flashing the Firmware
 
@@ -95,6 +101,8 @@ cargo run --no-default-features --features esp32c3,supermini --target riscv32imc
 
 *Refer to the [Supported Chips](#supported-chips) table for target triples and features of other boards.*
 
+---
+
 ## Mobile App
 
 <img src="assets/images/app-showcase.png" alt="Rusty Rocket Car app"/>
@@ -116,6 +124,8 @@ If you want to build a Release version of the APK:
 flutter build apk
 ```
 
+---
+
 ## Control Protocol
 
 Once powered on, the ESP32 creates a Wi-Fi Access Point and listens on **`192.168.4.1:8888`**. 
@@ -129,6 +139,7 @@ The mobile app streams **4-byte UDP packets** at **100 Hz** (every 10 ms):
 
 *Any UDP datagram with an invalid byte length or mismatched magic header is silently discarded.*
 
+---
 
 ## Configuration
 
@@ -136,6 +147,8 @@ The mobile app streams **4-byte UDP packets** at **100 Hz** (every 10 ms):
   PWM limits, and smoothing factors) are configured in `rrc-firmware/src/bin/main.rs`.
 - **Logging:** `DEFMT_LOG` (defaults to `info`) and runtime flags are 
   located in `rrc-firmware/.cargo/esp-config.toml`.
+
+---
 
 ## Contributing
 
@@ -155,6 +168,8 @@ Before submitting a Pull Request, please ensure your code passes formatting and 
   ```
 
 > And if you happen to be a soulless machine, take a look at [our guidelines for agents](AGENTS.md).
+
+---
 
 ## License
 
