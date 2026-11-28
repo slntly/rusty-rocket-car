@@ -24,8 +24,11 @@ The project consists of two parts:
   ```sh
   rustup target add riscv32imc-unknown-none-elf riscv32imac-unknown-none-elf
   ```
-- **Xtensa targets (ESP32, S2, S3):** Requires the `esp` toolchain and Xtensa GCC (`espup install`, then source `export-esp.sh`)
-- **Flutter SDK** (to build and run the mobile client)
+- **Xtensa targets (ESP32, S2, S3):** 
+  ```sh
+  cargo install espup --locked && espup install && . $HOME/export-esp.sh
+  ```
+- **Flutter SDK** to build and run the mobile client: [official installation guide](https://docs.flutter.dev/install)
 
 ## Flashing
 
@@ -89,20 +92,26 @@ cargo run --no-default-features --features esp32c3,supermini --target riscv32imc
 > * **Classic `ESP32`:** `GPIO13`, `GPIO14`, and `GPIO27` sit next to each other on the 
 >   board header while safely bypassing `GPIO12` (flash voltage strapping pin).
 
-
 ## Mobile App
 
 <img src="assets/images/app-showcase.png" alt="Rusty Rocket Car app"/>
 
 All app commands below are run from the `rrc-app/` directory.
 
+Update dependencies:
 ```sh
-flutter pub get        # update dependencies
-flutter run            # run on a connected device
-flutter build apk      # build an Android APK
+flutter pub get
 ```
 
-Connect your phone to the car's Wi-Fi access point before launching the app. Both sticks automatically return to `0` upon release.
+If you want to run a Debug version for debugging or further development:
+```sh
+flutter run
+```
+
+If you want to build a Release version of the APK:
+```sh
+flutter build apk
+```
 
 ## Control Protocol
 
@@ -111,8 +120,8 @@ The app sends **4-byte UDP packets** to **`192.168.4.1:8888`** at a 100 Hz rate 
 | Byte | Field | Value | Type |
 | :--- | :--- | :--- | :--- |
 | `0`–`1` | Magic | `0x52 0x43` — ASCII `"RC"`, big-endian `0x5243` | `u16` |
-| `2` | Throttle | `[-100, 100]` | Signed 8-bit integer (`int8`) |
-| `3` | Steering | `[-100, 100]` | Signed 8-bit integer (`int8`) |
+| `2` | Throttle | `[-100, 100]` | `i8` |
+| `3` | Steering | `[-100, 100]` | `i8` |
 
 Packets with a different length or magic are ignored by the firmware.
 
