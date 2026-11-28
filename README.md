@@ -1,10 +1,12 @@
 <div align="center">
   <img src="assets/icon/icon.png" alt="Rusty Rocket Car" width="96" height="96" />
+
+  <h1>Rusty Rocket Car</h1>
+
+  **Low-latency, reliable remote-control stack designed for DIY ESP32 RC builds.**
+
+  ---
 </div>
-
-# Rusty Rocket Car
-
-**Rusty Rocket Car** is a low-latency, reliable remote-control stack designed for DIY ESP32 RC builds. 
 
 ## Features
 
@@ -25,9 +27,9 @@
   ```
 - **Xtensa targets (ESP32, S2, S3):** 
   ```sh
-  cargo install espup --locked && espup install && . $HOME/export-esp.sh
+  cargo install espup --locked && espup install && . \$HOME/export-esp.sh
   ```
-- **Flutter SDK** to build and run the mobile client: [official installation guide](https://docs.flutter.dev/install)
+- **Flutter SDK** to build and run the mobile client: [official installation guide](https://flutter.dev)
 
 ---
 
@@ -62,9 +64,9 @@
 
 > [!NOTE]
 > - **Modern chips (`C2/C3/C6/S2/S3`)**: `GPIO4`, `GPIO5`, and `GPIO6` are physically 
-  adjacent on most DevKits and SuperMini boards, and they avoid boot-strapping side effects.
+>   adjacent on most DevKits and SuperMini boards, and they avoid boot-strapping side effects.
 > - **Classic `ESP32`**: `GPIO13`, `GPIO14`, and `GPIO27` sit side-by-side on 
-  standard headers while safely avoiding `GPIO12` (flash voltage strapping pin).
+>   standard headers while safely avoiding `GPIO12` (flash voltage strapping pin).
 
 ---
 
@@ -77,27 +79,27 @@ All firmware commands below are run from the `rrc-firmware/` directory.
 > when compiling for any other chip. Otherwise, compilation will fail due to conflicting chip features.
 
 - ESP32-C3 (default):
-```sh
-cargo run
-```
+  ```sh
+  cargo run
+  ```
 
 - ESP32-C6:
-```sh
-cargo run --no-default-features --features esp32c6 --target riscv32imac-unknown-none-elf
-```
+  ```sh
+  cargo run --no-default-features --features esp32c6 --target riscv32imac-unknown-none-elf
+  ```
 
 - ESP32-S3:
-```sh
-cargo +esp run --no-default-features --features esp32s3 --target xtensa-esp32s3-none-elf
-```
+  ```sh
+  cargo +esp run --no-default-features --features esp32s3 --target xtensa-esp32s3-none-elf
+  ```
 
 > [!NOTE]
 > For compact SuperMini boards, enable the `supermini` feature to cap Wi-Fi TX power.
 
 - ESP32-C3 SuperMini:
-```sh
-cargo run --no-default-features --features esp32c3,supermini --target riscv32imc-unknown-none-elf
-```
+  ```sh
+  cargo run --no-default-features --features esp32c3,supermini --target riscv32imc-unknown-none-elf
+  ```
 
 *Refer to the [Supported Chips](#supported-chips) table for target triples and features of other boards.*
 
