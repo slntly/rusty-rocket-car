@@ -62,10 +62,9 @@
 > - **Classic `ESP32`**: `GPIO13`, `GPIO14`, and `GPIO27` sit side-by-side on 
   standard headers while safely avoiding `GPIO12` (flash voltage strapping pin).
 
-## Flashing
+## Flashing the Firmware
 
 All firmware commands below are run from the `rrc-firmware/` directory.
-
 
 > [!IMPORTANT]
 > Because `esp32c3` is enabled by default, you **must** pass `--no-default-features` 
@@ -140,13 +139,9 @@ The mobile app streams **4-byte UDP packets** at **100 Hz** (every 10 ms):
 
 ## Contributing
 
-Interested in helping the project grow? Found a bug? 
-Have a super cool idea that no one else has thought of?
+Contributions, bug reports, and feature ideas are always welcome! 
 
-> Contributions are welcome!
-
-But, before opening a pull request, please ensure your changes pass 
-formatting and linting checks (and that the project builds cleanly):
+Before submitting a Pull Request, please ensure your code passes formatting and linting checks:
 
 - **Firmware (`rrc-firmware/`):**
   ```sh
