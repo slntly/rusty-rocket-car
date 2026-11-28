@@ -27,7 +27,7 @@
   ```
 - **Xtensa targets (ESP32, S2, S3):** 
   ```sh
-  cargo install espup --locked && espup install && . \$HOME/export-esp.sh
+  cargo install espup --locked && espup install && . $HOME/export-esp.sh
   ```
 - **Flutter SDK** to build and run the mobile client: [official installation guide](https://flutter.dev)
 
