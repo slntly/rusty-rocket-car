@@ -119,15 +119,17 @@ flutter build apk
 
 ## Control Protocol
 
-The app sends **4-byte UDP packets** to **`192.168.4.1:8888`** at a 100 Hz rate (every 10 ms):
+Once powered on, the ESP32 creates a Wi-Fi Access Point and listens on **`192.168.4.1:8888`**. 
+The mobile app streams **4-byte UDP packets** at **100 Hz** (every 10 ms):
 
-| Byte | Field | Value | Type |
-| :--- | :--- | :--- | :--- |
-| `0`–`1` | Magic | `0x52 0x43` — ASCII `"RC"`, big-endian `0x5243` | `u16` |
-| `2` | Throttle | `[-100, 100]` | `i8` |
-| `3` | Steering | `[-100, 100]` | `i8` |
+| Byte Offset | Field | Type | Range / Value | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `0..=1` | **Magic** | `u16` | `0x5243` | ASCII `"RC"` header signature |
+| `2` | **Throttle** | `i8` | `-100` to `100` | Motor speed & direction (`0` = stop) |
+| `3` | **Steering** | `i8` | `-100` to `100` | Servo angle (`0` = center) |
 
-Packets with a different length or magic are ignored by the firmware.
+*Any UDP datagram with an invalid byte length or mismatched magic header is silently discarded.*
+
 
 ## Configuration
 
