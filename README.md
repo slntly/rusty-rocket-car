@@ -4,17 +4,14 @@
 
 # Rusty Rocket Car
 
-`no_std` Rust firmware and Flutter mobile controller for ESP32-based RC cars.
+**Rusty Rocket Car** is a low-latency, reliable remote-control stack designed for DIY ESP32 RC builds. 
 
-## Overview
+## Features
 
-The project consists of two parts:
-
-- **Firmware (`rrc-firmware/`):** Asynchronous Embassy-based firmware for ESP32 microcontrollers. 
-  It spins up a Wi-Fi access point, assigns IP addresses via DHCP, and listens for control commands over UDP. 
-  Steering is handled by a PWM servo and throttle by an H-bridge motor driver. Both outputs are smoothed, and 
-  an independent failsafe task forces actuators to safe neutral positions if the connection drops.
-- **Mobile App (`rrc-app/`):** Flutter application that sends real-time control packets over Wi-Fi.
+- **Zero-Allocation Async Firmware**: Powered by Embassy on bare-metal Rust (`no_std`).
+- **Smooth Actuation**: Built-in signal smoothing for both PWM steering servos and H-bridge motor drivers to prevent mechanical jerky movements.
+- **Hardware Failsafe**: An independent background task monitors connection health and immediately forces actuators to neutral/safe positions if packets drop or the client disconnects.
+- **Broad ESP32 Support**: Compatible with classic Xtensa (`ESP32`, `S2`, `S3`) and modern RISC-V (`C2`, `C3`, `C6`) chips.
 
 ## Prerequisites
 
