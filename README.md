@@ -34,6 +34,12 @@ The project consists of two parts:
 
 ### Supported Hardware
 
+> [!TIP]
+> I recommend using Seeed Studio XIAO boards (for example, the ESP32-C3) — 
+> they are compact, feature a port for an external antenna (which improves 
+> Wi-Fi range and connection stability), are well-designed, and do not require 
+> limiting the Wi-Fi module's power (unlike the `supermini` variant).
+
 | Chip | Cargo Feature | Target Triple | Toolchain |
 | :--- | :--- | :--- | :--- |
 | ESP32 | `esp32` | `xtensa-esp32-none-elf` | `+esp` |
@@ -44,7 +50,7 @@ The project consists of two parts:
 | ESP32-S3 | `esp32s3` | `xtensa-esp32s3-none-elf` | `+esp` |
 
 > [!WARNING]
-> ESP32-C5, C61, S31, H2, and P4 are unsupported due to missing LEDC drivers or Wi-Fi radios in the underlying HAL.
+> ESP32-C5, C61, S31, H2, and P4 are unsupported due to missing LEDC drivers or Wi-Fi radio.
 
 All firmware commands below are run from the `rrc-firmware/` directory.
 
