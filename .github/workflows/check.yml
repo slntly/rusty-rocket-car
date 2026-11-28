@@ -1,0 +1,64 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  firmware:
+    name: Check Firmware (ESP32-C3 SuperMini)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: rrc-firmware
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rust-src, rustfmt
+          targets: riscv32imc-unknown-none-elf
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rrc-firmware
+
+      - name: Check firmware formatting
+        run: cargo fmt --check
+
+      - name: Clippy
+        run: cargo clippy --no-default-features --features esp32c3,supermini --target riscv32imc-unknown-none-elf
+
+      - name: Build
+        run: cargo build --no-default-features --features esp32c3,supermini --target riscv32imc-unknown-none-elf
+
+  app:
+    name: Check App
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: rrc-app
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install app dependencies
+        run: flutter pub get
+
+      - name: Check app formatting
+        run: dart format --output=none --set-exit-if-changed .
+
+      - name: Analyze app
+        run: flutter analyze
